@@ -9,11 +9,11 @@ const text = "the quick brown fox jumps over the lazy dog"
 function App() {
   const [typed, setTyped] = useState("")
   return (
-    <div className="App">
+    <div className="app">
       <Header />
       <StatsBar time={30} wpm={0} accuracy={0} />
       <TextDisplay text={text} />
-      <input type="text" value={typed} onChange={(e) => setTyped(e.target.value)} />
+      <input type="text" value={typed} maxLength={text.length} onChange={(e) => setTyped(e.target.value)} />
       <p>You Typed: {typed}</p>
     </div>
   )

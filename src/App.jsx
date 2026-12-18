@@ -28,6 +28,12 @@ function App() {
     return () => clearInterval(id);
   }, [isRunning]);
 
+  useEffect(() => {
+    if (timeLeft === 0) {
+      setIsRunning(false);
+    }
+  }, [timeLeft]);
+
   return (
     <div className="app">
       <Header />
@@ -38,6 +44,7 @@ function App() {
         value={typed}
         maxLength={text.length}
         onChange={handleChange}
+        disabled={timeLeft === 0}
       />
       <p>You Typed: {typed}</p>
       <p>Running: {String(isRunning)} </p>

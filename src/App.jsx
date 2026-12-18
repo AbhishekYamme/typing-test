@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Header from "./components/Header.jsx";
 import StatsBar from "./components/StatsBar.jsx";
@@ -17,6 +17,16 @@ function App() {
     }
     setTyped(e.target.value);
   }
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const id = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearInterval(id);
+  }, [isRunning]);
 
   return (
     <div className="app">

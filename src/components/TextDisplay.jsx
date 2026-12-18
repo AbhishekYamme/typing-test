@@ -1,7 +1,15 @@
 import React from "react";
 
 const TextDisplay = ({ text }) => {
-  return <div>{text}</div>;
+  const letters = text.split("");
+  console.log(letters);
+  return (
+    <div>
+      {letters.map((letter, index) => (
+        <span key={index}>{letter}</span>
+      ))}
+    </div>
+  );
 };
 
 export default TextDisplay;

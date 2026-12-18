@@ -12,7 +12,7 @@ function App() {
     <div className="app">
       <Header />
       <StatsBar time={30} wpm={0} accuracy={0} />
-      <TextDisplay text={text} />
+      <TextDisplay text={text} typed={typed} />
       <input type="text" value={typed} maxLength={text.length} onChange={(e) => setTyped(e.target.value)} />
       <p>You Typed: {typed}</p>
     </div>

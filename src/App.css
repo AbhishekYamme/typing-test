@@ -1,0 +1,31 @@
+body {
+  margin: 0;                  /* browsers add a default margin; remove it */
+  background-color: #1e1f22;  /* dark grey background */
+  color: #e4e4e4;             /* light text for everything by default */
+  font-family: sans-serif;    /* clean font for title and stats */
+}
+
+/* The outer wrapper: keeps content centred and not too wide */
+.app {
+  max-width: 800px;   /* never wider than 800px */
+  margin: 0 auto;     /* 0 top/bottom, "auto" left/right = centred */
+  padding: 40px 20px; /* space inside: 40px top/bottom, 20px left/right */
+}
+
+/* Stats bar: put the three stats in a row with space between */
+.stats {
+  display: flex;      /* lay children out in a row */
+  gap: 24px;          /* space between each child */
+  font-size: 18px;
+  color: #e2b714;     /* yellow, so the stats stand out */
+  margin-bottom: 24px;/* space below the stats, before the text */
+}
+
+/* The sentence to type */
+.text-display {
+  font-family: 'Courier New', monospace; /* every letter same width */
+  font-size: 28px;
+  line-height: 1.6;   /* space between lines if text wraps */
+  color: #646669;     /* dim grey = "not typed yet" */
+  white-space: pre-wrap; /* keep every space visible, but still wrap long lines */
+}

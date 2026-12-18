@@ -7,7 +7,7 @@ const text = "the quick brown fox jumps over the lazy dog"
 
 function App() {
   return (
-    <div>
+    <div className="App">
       <Header />
       <StatsBar time={30} wpm={0} accuracy={0} />
       <TextDisplay text={text} />

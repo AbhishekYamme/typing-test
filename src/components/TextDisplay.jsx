@@ -4,7 +4,7 @@ const TextDisplay = ({ text }) => {
   const letters = text.split("");
   console.log(letters);
   return (
-    <div>
+    <div className="text-display">
       {letters.map((letter, index) => (
         <span key={index}>{letter}</span>
       ))}

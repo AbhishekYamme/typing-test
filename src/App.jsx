@@ -5,10 +5,11 @@ import StatsBar from "./components/StatsBar.jsx";
 import TextDisplay from "./components/TextDisplay.jsx";
 
 const text = "the quick brown fox jumps over the lazy dog";
+const TEST_DURATION = 30;
 
 function App() {
   const [typed, setTyped] = useState("");
-  const [timeLeft, setTimeLeft] = useState(30);
+  const [timeLeft, setTimeLeft] = useState(TEST_DURATION);
   const [isRunning, setIsRunning] = useState(false);
 
   function handleChange(e) {
@@ -17,6 +18,8 @@ function App() {
     }
     setTyped(e.target.value);
   }
+
+  const isFinished = timeLeft === 0 || typed.length === text.length;
 
   useEffect(() => {
     if (!isRunning) return;
@@ -29,10 +32,10 @@ function App() {
   }, [isRunning]);
 
   useEffect(() => {
-    if (timeLeft === 0) {
+    if (isFinished) {
       setIsRunning(false);
     }
-  }, [timeLeft]);
+  }, [isFinished]);
 
   let correctChars = 0;
   for (let i = 0; i < typed.length; i++) {
@@ -44,7 +47,7 @@ function App() {
   const accuracy =
     typed.length === 0 ? 0 : Math.round((correctChars / typed.length) * 100);
 
-  const secondsPassed = 30 - timeLeft;
+  const secondsPassed = TEST_DURATION - timeLeft;
   const wpm =
     secondsPassed === 0
       ? 0
@@ -60,7 +63,7 @@ function App() {
         value={typed}
         maxLength={text.length}
         onChange={handleChange}
-        disabled={timeLeft === 0}
+        disabled={isFinished}
       />
       <p>You Typed: {typed}</p>
     </div>

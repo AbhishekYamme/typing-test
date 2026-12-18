@@ -34,7 +34,7 @@ body {
   color: #e4e4e4;
 }
 .incorrect {
-  color: #ca4754;
+  color: #ff0019;
   background-color: rgba(202, 71, 84, 0.2);
 }
 .current {

@@ -34,10 +34,26 @@ function App() {
     }
   }, [timeLeft]);
 
+  let correctChars = 0;
+  for (let i = 0; i < typed.length; i++) {
+    if (typed[i] === text[i]) {
+      correctChars++;
+    }
+  }
+
+  const accuracy =
+    typed.length === 0 ? 0 : Math.round((correctChars / typed.length) * 100);
+
+  const secondsPassed = 30 - timeLeft;
+  const wpm =
+    secondsPassed === 0
+      ? 0
+      : Math.round(correctChars / 5 / (secondsPassed / 60));
+
   return (
     <div className="app">
       <Header />
-      <StatsBar time={timeLeft} wpm={0} accuracy={0} />
+      <StatsBar time={timeLeft} wpm={wpm} accuracy={accuracy} />
       <TextDisplay text={text} typed={typed} />
       <input
         type="text"

@@ -47,7 +47,6 @@ function App() {
         disabled={timeLeft === 0}
       />
       <p>You Typed: {typed}</p>
-      <p>Running: {String(isRunning)} </p>
     </div>
   );
 }

@@ -4,7 +4,9 @@ const Results = ({ wpm, accuracy, onRestart }) => {
       <h2>Test Complete</h2>
       <p>WPM: {wpm}</p>
       <p>Accuracy: {accuracy}%</p>
-      <button onClick={onRestart}>Restart Test</button>
+      <button className="restart-btn" onClick={onRestart}>
+        Restart Test
+      </button>
     </div>
   );
 };

@@ -20,6 +20,12 @@ function App() {
     setTyped(e.target.value);
   }
 
+  function restartTest() {
+    setTyped("");
+    setTimeLeft(TEST_DURATION);
+    setIsRunning(false);
+  }
+
   const isFinished = timeLeft === 0 || typed.length === text.length;
 
   useEffect(() => {
@@ -59,7 +65,7 @@ function App() {
       <Header />
       <StatsBar time={timeLeft} wpm={wpm} accuracy={accuracy} />
       {isFinished ? (
-        <Results wpm={wpm} accuracy={accuracy} />
+        <Results wpm={wpm} accuracy={accuracy} onRestart={restartTest} />
       ) : (
         <>
           <TextDisplay text={text} typed={typed} />

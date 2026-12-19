@@ -6,11 +6,11 @@ import TextDisplay from "./components/TextDisplay.jsx";
 import Results from "./components/Results.jsx";
 
 const text = "the quick brown fox jumps over the lazy dog";
-const TEST_DURATION = 30;
 
 function App() {
+  const [duration, setDuration] = useState(30);
   const [typed, setTyped] = useState("");
-  const [timeLeft, setTimeLeft] = useState(TEST_DURATION);
+  const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
 
   function handleChange(e) {
@@ -22,7 +22,14 @@ function App() {
 
   function restartTest() {
     setTyped("");
-    setTimeLeft(TEST_DURATION);
+    setTimeLeft(duration);
+    setIsRunning(false);
+  }
+
+  function changeDuration(seconds) {
+    setDuration(seconds);
+    setTyped("");
+    setTimeLeft(seconds);
     setIsRunning(false);
   }
 
@@ -54,7 +61,7 @@ function App() {
   const accuracy =
     typed.length === 0 ? 0 : Math.round((correctChars / typed.length) * 100);
 
-  const secondsPassed = TEST_DURATION - timeLeft;
+  const secondsPassed = duration - timeLeft;
   const wpm =
     secondsPassed === 0
       ? 0
@@ -63,6 +70,17 @@ function App() {
   return (
     <div className="app">
       <Header />
+      <div className="modes">
+        {[15, 30, 60].map((seconds) => (
+          <button
+            className={duration === seconds ? "active" : ""}
+            key={seconds}
+            onClick={() => changeDuration(seconds)}
+          >
+            {seconds}s
+          </button>
+        ))}
+      </div>
       <StatsBar time={timeLeft} wpm={wpm} accuracy={accuracy} />
       {isFinished ? (
         <Results wpm={wpm} accuracy={accuracy} onRestart={restartTest} />

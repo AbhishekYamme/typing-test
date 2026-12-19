@@ -40,3 +40,32 @@ body {
 .current {
   border-left: 2px solid #e2b714;
 }
+
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* every mode button: blend into the dark page */
+.modes button {
+  background: transparent;    /* remove the default grey box */
+  color: #646669;             /* dim grey, like untyped text */
+  border: 1px solid #3a3b3e;  /* subtle outline */
+  border-radius: 6px;         /* rounded corners */
+  padding: 4px 12px;
+  font-size: 16px;
+  cursor: pointer;            /* hand cursor on hover */
+}
+
+/* mouse over a button */
+.modes button:hover {
+  color: #e4e4e4;
+}
+
+/* the selected button */
+.modes button.active {
+  color: #1e1f22;             /* dark text… */
+  background: #e2b714;        /* …on a yellow background */
+  border-color: #e2b714;
+}

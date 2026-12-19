@@ -69,3 +69,25 @@ body {
   background: #e2b714;        /* …on a yellow background */
   border-color: #e2b714;
 }
+
+.hidden-input {
+  position: absolute;    /* take it out of the layout, so it leaves no gap */
+  opacity: 0;            /* fully transparent = invisible */
+  pointer-events: none;  /* mouse clicks pass through it */
+}
+
+.restart-btn {
+  margin-top: 16px;
+  background: transparent;    /* no grey box */
+  color: #e2b714;             /* yellow text */
+  border: 1px solid #e2b714;  /* yellow outline */
+  border-radius: 6px;         /* rounded corners */
+  padding: 8px 20px;          /* space inside the button */
+  font-size: 18px;
+  cursor: pointer;            /* hand cursor */
+}
+
+.restart-btn:hover {
+  background: #e2b714;        /* fills yellow on hover */
+  color: #1e1f22;             /* dark text on yellow */
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import Header from "./components/Header.jsx";
 import StatsBar from "./components/StatsBar.jsx";
@@ -12,6 +12,7 @@ function App() {
   const [typed, setTyped] = useState("");
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
+  const inputRef = useRef(null);
 
   function handleChange(e) {
     if (!isRunning) {
@@ -31,6 +32,7 @@ function App() {
     setTyped("");
     setTimeLeft(seconds);
     setIsRunning(false);
+    inputRef.current?.focus();
   }
 
   const isFinished = timeLeft === 0 || typed.length === text.length;
@@ -68,7 +70,7 @@ function App() {
       : Math.round(correctChars / 5 / (secondsPassed / 60));
 
   return (
-    <div className="app">
+    <div className="app" onClick={() => inputRef.current?.focus()}>
       <Header />
       <div className="modes">
         {[15, 30, 60].map((seconds) => (
@@ -88,11 +90,13 @@ function App() {
         <>
           <TextDisplay text={text} typed={typed} />
           <input
+            ref={inputRef}
+            autoFocus
+            className="hidden-input"
             type="text"
             value={typed}
             maxLength={text.length}
             onChange={handleChange}
-            disabled={isFinished}
           />
         </>
       )}

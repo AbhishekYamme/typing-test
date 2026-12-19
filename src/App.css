@@ -69,3 +69,9 @@ body {
   background: #e2b714;        /* …on a yellow background */
   border-color: #e2b714;
 }
+
+.hidden-input {
+  position: absolute;    /* take it out of the layout, so it leaves no gap */
+  opacity: 0;            /* fully transparent = invisible */
+  pointer-events: none;  /* mouse clicks pass through it */
+}

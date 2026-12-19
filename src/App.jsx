@@ -3,6 +3,7 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import StatsBar from "./components/StatsBar.jsx";
 import TextDisplay from "./components/TextDisplay.jsx";
+import Results from "./components/Results.jsx";
 
 const text = "the quick brown fox jumps over the lazy dog";
 const TEST_DURATION = 30;
@@ -57,15 +58,20 @@ function App() {
     <div className="app">
       <Header />
       <StatsBar time={timeLeft} wpm={wpm} accuracy={accuracy} />
-      <TextDisplay text={text} typed={typed} />
-      <input
-        type="text"
-        value={typed}
-        maxLength={text.length}
-        onChange={handleChange}
-        disabled={isFinished}
-      />
-      <p>You Typed: {typed}</p>
+      {isFinished ? (
+        <Results wpm={wpm} accuracy={accuracy} />
+      ) : (
+        <>
+          <TextDisplay text={text} typed={typed} />
+          <input
+            type="text"
+            value={typed}
+            maxLength={text.length}
+            onChange={handleChange}
+            disabled={isFinished}
+          />
+        </>
+      )}
     </div>
   );
 }

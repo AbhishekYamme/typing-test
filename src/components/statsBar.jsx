@@ -1,5 +1,3 @@
-import React from 'react'
-
 const StatsBar = ({ time, wpm, accuracy}) => {
   return (
     <div className="stats">

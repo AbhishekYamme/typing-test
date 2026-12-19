@@ -1,5 +1,3 @@
-import React from "react";
-
 const TextDisplay = ({ text, typed }) => {
   const letters = text.split("");
   return (

@@ -11,7 +11,7 @@ const TextDisplay = ({ text, typed }) => {
         const isCurrent = index === typed.length;
 
         return (
-          <span key={index} className={isCurrent ? `${status}current` : status}>
+          <span key={index} className={isCurrent ? `${status} current` : status}>
             {letter}
           </span>
         );
